@@ -196,6 +196,7 @@ class MSLDAPClientConnection:
 			if ntlm_data is not None:
 				ntlm_data = ntlm_data.to_dict()
 		except:
+			import traceback
 			traceback.print_exc()
 			ntlm_data = None
 		return {'ntlm_data' : ntlm_data}

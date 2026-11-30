@@ -36,18 +36,6 @@ KF-0005:
     'dn: ' line, so build_index() -> parse() raise UnboundLocalError for every
     input file. LDIF parsing is completely non-functional.
 
-KF-0006:
-  summary: "MSLDAPClientConnection.get_extra_info() error handler raises NameError"
-  module: msldap.connection.MSLDAPClientConnection.get_extra_info
-  detail: >
-    The except block calls traceback.print_exc() but 'traceback' is never
-    imported at module scope (only inside two other local blocks). So whenever
-    self.auth.get_extra_info() raises (e.g. for simple/plain/anonymous binds
-    that have no NTLM extra info), the handler itself raises
-    "NameError: name 'traceback' is not defined", masking the real error and
-    crashing test_connection(). Confirmed live: a 'simple' bind against the lab
-    surfaces the NameError instead of the actual bind result.
-
 KF-0007:
   summary: "ADCS/enrollment enumeration uses the domain DN, not the forest Configuration NC"
   module: msldap.client.MSLDAPClient.list_certificate_templates
