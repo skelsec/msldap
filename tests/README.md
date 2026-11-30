@@ -142,9 +142,7 @@ Current entries (see the file for full details):
 | `KF-0003` | `commons.keycredential.KeyCredential.from_pfx_data` | Reconstruct from PFX crashes in the constructor (`struct.error`). |
 | `KF-0004` | `commons.ldif.MSLDAPLdiff.parse_entry` | Base64 (`attr:: …`) values are never detected/decoded. |
 | `KF-0005` | `commons.ldif.MSLDAPLdiff.build_index` | `UnboundLocalError` on the first `dn:` line — LDIF parsing is dead. |
-| `KF-0006` | `connection.MSLDAPClientConnection.get_extra_info` | Error handler calls `traceback.print_exc()` without importing `traceback` → `NameError` masks the real error (breaks `simple`/`plain`/`anonymous` `test_connection`). |
 | `KF-0007` | `client.MSLDAPClient.list_certificate_templates` (& sibling ADCS/CA enumerators) | Build the search base from `defaultNamingContext` instead of the forest-wide `configurationNamingContext`; on a child-domain DC this raises `noSuchObject`. |
 
-`KF-0006` has a deterministic offline `xfail` in `tests/unit/test_connection_offline.py`.
 `KF-0007` is environment-dependent (only reproduces from a non-root DC), so the
 two live ADCS tests skip with a clear `KF-0007` message rather than failing.
